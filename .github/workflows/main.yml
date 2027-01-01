@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -r requirements.txt
-      - run: pyinstaller --noconfirm --windowed --name AI_Singing_Studio --collect-all librosa --collect-all imageio_ffmpeg app.py
+      - run: pyinstaller --noconfirm --windowed --name AI_Singing_Studio --collect-data cv2 --collect-all librosa --collect-all imageio_ffmpeg app.py
       - run: choco install innosetup --version=6.3.3 -y --allow-downgrade
       - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss'
       - uses: actions/upload-artifact@v4
